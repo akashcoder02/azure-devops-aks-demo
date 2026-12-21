@@ -23,7 +23,7 @@ spec:
       containers:
       - name: tic-tac-toe
 
-        image: agdevopsacr2026.azurecr.io/tic-tac-toe:6b3f4c7f1b198fc9b0016bcd0311ed986c286c52
+        image: agdevopsacr2026.azurecr.io/tic-tac-toe:580c91eb548e33bb7ad7060b111ddab85484ff28
 
         imagePullPolicy: Always
 
