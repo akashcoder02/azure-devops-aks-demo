@@ -2,7 +2,7 @@ resource "helm_release" "istio_base" {
 
   name = "istio-base"
 
-  repository = "https://istio-release.storage.googleapis.com/charts"
+  repository = "https://blob.istio.io/istio-release/charts"
 
   chart = "base"
 
@@ -29,7 +29,7 @@ resource "helm_release" "istiod" {
 
   name = "istiod"
 
-  repository = "https://istio-release.storage.googleapis.com/charts"
+  repository = "https://blob.istio.io/istio-release/charts"
 
   chart = "istiod"
 
@@ -68,7 +68,7 @@ resource "helm_release" "istio_ingressgateway" {
 
   name = "istio-ingressgateway"
 
-  repository = "https://istio-release.storage.googleapis.com/charts"
+  repository = "https://blob.istio.io/istio-release/charts"
 
   chart = "gateway"
 
