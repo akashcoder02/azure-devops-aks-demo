@@ -23,7 +23,7 @@ spec:
       containers:
       - name: tetris
 
-        image: agdevopsacr2026.azurecr.io/tetris:2c5d67f24c87b7041557517877be45d2900c6c67
+        image: agdevopsacr2026.azurecr.io/tetris:c200e9abefff6027015093a316587a7081a19763
 
         imagePullPolicy: Always
 
