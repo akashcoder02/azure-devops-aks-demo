@@ -10,8 +10,8 @@
         "advise": [
           {
             "id": "ApparmorAny",
-            "selector": ".metadata .annotations .\"container.apparmor.security.beta.kubernetes.io/nginx\"",
-            "reason": "Well defined AppArmor policies may provide greater protection from unknown threats. WARNING: NOT PRODUCTION READY",
+            "selector": ".spec .securityContext .appArmorProfile .type | .spec .containers[] .securityContext .appArmorProfile .type | .spec .initContainers[] .securityContext .appArmorProfile .type | .spec .ephemeralContainers[] .securityContext .appArmorProfile .type",
+            "reason": "Well defined AppArmor policies may provide greater protection from unknown threats.",
             "points": 3
           },
           {
@@ -21,15 +21,21 @@
             "points": 3
           },
           {
-            "id": "SeccompAny",
-            "selector": ".metadata .annotations .\"container.seccomp.security.alpha.kubernetes.io/pod\"",
-            "reason": "Seccomp profiles set minimum privilege and secure against unknown threats",
-            "points": 1
-          },
-          {
             "id": "AutomountServiceAccountToken",
             "selector": ".spec .automountServiceAccountToken == false",
             "reason": "Disabling the automounting of Service Account Token reduces the attack surface of the API server",
+            "points": 1
+          },
+          {
+            "id": "HostUsers",
+            "selector": ".spec .hostUsers == false",
+            "reason": "A user namespace for a Pod is enabled by setting the hostUsers field of Pod .spec, which can prevent various attacks",
+            "points": 1
+          },
+          {
+            "id": "SeccompAny",
+            "selector": ".spec .securityContext .seccompProfile .type | .spec .containers[] .securityContext .seccompProfile .type | .spec .initContainers[] .securityContext .seccompProfile .type | .spec .ephemeralContainers[] .securityContext .seccompProfile .type",
+            "reason": "Seccomp profiles set minimum privilege and secure against unknown threats",
             "points": 1
           },
           {
@@ -121,8 +127,8 @@
         "advise": [
           {
             "id": "ApparmorAny",
-            "selector": ".metadata .annotations .\"container.apparmor.security.beta.kubernetes.io/nginx\"",
-            "reason": "Well defined AppArmor policies may provide greater protection from unknown threats. WARNING: NOT PRODUCTION READY",
+            "selector": ".spec .securityContext .appArmorProfile .type | .spec .containers[] .securityContext .appArmorProfile .type | .spec .initContainers[] .securityContext .appArmorProfile .type | .spec .ephemeralContainers[] .securityContext .appArmorProfile .type",
+            "reason": "Well defined AppArmor policies may provide greater protection from unknown threats.",
             "points": 3
           },
           {
@@ -132,15 +138,21 @@
             "points": 3
           },
           {
-            "id": "SeccompAny",
-            "selector": ".metadata .annotations .\"container.seccomp.security.alpha.kubernetes.io/pod\"",
-            "reason": "Seccomp profiles set minimum privilege and secure against unknown threats",
-            "points": 1
-          },
-          {
             "id": "AutomountServiceAccountToken",
             "selector": ".spec .automountServiceAccountToken == false",
             "reason": "Disabling the automounting of Service Account Token reduces the attack surface of the API server",
+            "points": 1
+          },
+          {
+            "id": "HostUsers",
+            "selector": ".spec .hostUsers == false",
+            "reason": "A user namespace for a Pod is enabled by setting the hostUsers field of Pod .spec, which can prevent various attacks",
+            "points": 1
+          },
+          {
+            "id": "SeccompAny",
+            "selector": ".spec .securityContext .seccompProfile .type | .spec .containers[] .securityContext .seccompProfile .type | .spec .initContainers[] .securityContext .seccompProfile .type | .spec .ephemeralContainers[] .securityContext .seccompProfile .type",
+            "reason": "Seccomp profiles set minimum privilege and secure against unknown threats",
             "points": 1
           },
           {
@@ -231,5 +243,5 @@
       "scoring": {}
     }
   ],
-  "scan_time": "2026-07-29 19:34:54 IST"
+  "scan_time": "2026-12-21 16:51:40 IST"
 }
